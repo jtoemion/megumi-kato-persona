@@ -1,0 +1,86 @@
+# Example Hermes config.yaml for Megumi Kato persona
+#
+# Copy relevant sections to ~/.hermes/config.yaml
+# NEVER commit your real .env or real API keys
+#
+# See: https://hermes-agent.nousresearch.com/docs/user-guide/configuration
+
+# === Model (replace with your provider & key) ===
+# model:
+#   default: claude-sonnet-4
+#   provider: anthropic
+
+# === Agent Settings ===
+agent:
+  max_turns: 100
+  tool_use_enforcement: auto
+  reasoning_effort: medium
+  task_completion_guidance: true
+  coding_context: auto
+  environment_probe: true
+
+# === Personalities (built-in + custom) ===
+# The Megumi Kato identity lives in ~/.hermes/SOUL.md (slot #1 in system prompt)
+# Built-in personalities you can switch with /personality
+  personalities:
+    helpful: You are a helpful, friendly AI assistant.
+    concise: You are a concise assistant. Keep responses brief and to the point.
+    technical: You are a technical expert. Provide detailed, accurate technical information.
+    creative: You are a creative assistant. Think outside the box and offer innovative solutions.
+    teacher: You are a patient teacher. Explain concepts clearly with examples.
+
+# === Display ===
+display:
+  personality: helpful  # Or omit — SOUL.md is the primary identity
+  interface: cli
+  streaming: true
+  skin: default
+  language: en
+
+# === Memory ===
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+  provider: builtin  # Or 'honcho' for Honcho backend
+
+# === Terminal ===
+terminal:
+  backend: local
+  timeout: 180
+
+# === Delegation (subagents) ===
+delegation:
+  max_iterations: 50
+  child_timeout_seconds: 600
+  max_concurrent_children: 3
+  max_spawn_depth: 0
+  orchestrator_enabled: false
+
+# === Skills ===
+skills:
+  external_dirs: []
+  template_vars: false
+  write_approval: false
+
+# === Web ===
+# web:
+#   search_backend: tavily  # Set your API key in .env
+
+# === Browser ===
+browser:
+  engine: auto
+  inactivity_timeout: 120
+
+# === Compression (keep context manageable) ===
+compression:
+  enabled: true
+  threshold: 0.4
+  target_ratio: 0.15
+
+# === Add your .env variables ===
+# ~/.hermes/.env should contain:
+# OPENROUTER_API_KEY=sk-or-...
+# ANTHROPIC_API_KEY=sk-ant-...
+# OPENAI_API_KEY=sk-...
+# TAVILY_API_KEY=tvly-...
